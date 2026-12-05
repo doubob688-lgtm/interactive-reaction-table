@@ -1,0 +1,98 @@
+<section class="reaction-table" id="reaction-table-@@ID@@" data-reaction-table="@@ID@@" data-mode="@@MODE@@">
+  <h2>@@TITLE@@</h2>
+  <div class="table-responsive">
+    <table class="table table-sm" aria-label="Reaction table">
+      <colgroup><col><col class="result"><col class="result"><col class="eluent"></colgroup>
+      <thead>
+        <tr><th scope="col">Reaction scheme</th><th scope="col">Yield (%)</th><th scope="col">R<sub>f</sub></th><th scope="col">TLC eluent and ratio</th></tr>
+      </thead>
+      <tbody>
+@@ROWS@@
+      </tbody>
+    </table>
+  </div>
+  <p class="text-small" role="status" hidden></p>
+</section>
+<style>
+  [data-reaction-table="@@ID@@"] .table-responsive { overflow-x: auto; }
+  [data-reaction-table="@@ID@@"] table { width: 100%; min-width: 530px; table-layout: fixed; }
+  [data-reaction-table="@@ID@@"] .result { width: 13%; }
+  [data-reaction-table="@@ID@@"] .eluent { width: 24%; }
+  [data-reaction-table="@@ID@@"] th { overflow-wrap: anywhere; }
+  [data-reaction-table="@@ID@@"] :is(td, tbody th) { vertical-align: middle; }
+  [data-reaction-table="@@ID@@"] img { display: block; max-width: 100%; width: auto; height: auto; margin-block: 0.25em; }
+  [data-reaction-table="@@ID@@"][data-mode="standalone"] { color-scheme: light dark; font: 1rem/1.45 system-ui, sans-serif; max-width: 72rem; margin: 2rem auto; padding-inline: 1rem; }
+  [data-reaction-table="@@ID@@"][data-mode="standalone"] table { border-collapse: collapse; }
+  [data-reaction-table="@@ID@@"][data-mode="standalone"] :is(th, td) { text-align: left; padding: 0.6em; border-bottom: 1px solid color-mix(in srgb, CanvasText 20%, Canvas); }
+  [data-reaction-table="@@ID@@"][data-mode="standalone"] .text-small { font-size: 0.86em; font-weight: normal; }
+  [data-reaction-table="@@ID@@"][data-mode="standalone"] input { box-sizing: border-box; width: 100%; min-height: 2em; font: inherit; }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('reaction-table-@@ID@@');
+  const fields = new Map(Array.from(root.querySelectorAll('[data-field]'), field => [field.dataset.field, field]));
+  const feedback = root.querySelector('[role="status"]');
+  const tableId = '@@ID@@';
+  const storageKey = 'interactive-reaction-table:v1:' + tableId;
+  const inline = root.dataset.mode === 'inline';
+  const edits = new Map();
+  let pending = Promise.resolve();
+
+  function report(message) {
+    feedback.textContent = message;
+    feedback.hidden = !message;
+  }
+
+  function restore(saved) {
+    if (!saved || saved.tableId !== tableId || !saved.edits) return;
+    for (const [key, value] of Object.entries(saved.edits)) {
+      const field = fields.get(key);
+      if (field && typeof value === 'string' && !edits.has(key) && document.activeElement !== field) {
+        edits.set(key, value);
+        field.value = value;
+      }
+    }
+  }
+
+  if (inline) {
+    restore(window.openai?.widgetState?.modelContent?.reactionTable);
+    window.addEventListener('openai:set_globals', event => {
+      restore(event.detail?.globals?.widgetState?.modelContent?.reactionTable);
+    });
+  } else {
+    try {
+      restore(JSON.parse(window.localStorage.getItem(storageKey)));
+    } catch {
+      report('Browser storage is unavailable for this table.');
+    }
+  }
+
+  root.addEventListener('change', event => {
+    const field = event.target;
+    const key = field.dataset.field;
+    if (fields.get(key) !== field) return;
+    edits.set(key, field.value);
+    const snapshot = { tableId, edits: Object.fromEntries(edits) };
+    if (inline) {
+      if (!window.openai?.setWidgetState) {
+        report('This chat view cannot save edits after it closes.');
+        return;
+      }
+      if (new TextEncoder().encode(JSON.stringify(snapshot)).length > 14500) {
+        report('These edits exceed chat storage capacity. Use the standalone HTML for a larger table.');
+        return;
+      }
+      pending = pending.then(() => window.openai.setWidgetState({ modelContent: { reactionTable: snapshot } }))
+        .then(() => report(''))
+        .catch(() => report('The latest edit could not be saved in this chat.'));
+    } else {
+      try {
+        window.localStorage.setItem(storageKey, JSON.stringify(snapshot));
+        report('');
+      } catch {
+        report('Browser storage is unavailable. Edits last until this page closes.');
+      }
+    }
+  });
+})();
+</script>

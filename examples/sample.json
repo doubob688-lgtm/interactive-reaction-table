@@ -1,0 +1,26 @@
+{
+  "table_id": "practice-reaction-table",
+  "title": "Practice reaction table · 示例反应表",
+  "rows": [
+    {
+      "id": "practice-01",
+      "experiment": "DEMO-01",
+      "reaction": "Ethanol to acetaldehyde",
+      "source": "Fictional example",
+      "note": "Illustrative SVG with fictional results for testing the editable fields.",
+      "scheme": "ethanol-oxidation.svg",
+      "cdxml": "ethanol-oxidation.cdxml",
+      "yield": "62",
+      "rf": "0.34",
+      "eluent": "Hexanes / ethyl acetate 4:1"
+    },
+    {
+      "id": "practice-02",
+      "experiment": "DEMO-02",
+      "reaction": "Cyclohexanone to cyclohexanol",
+      "status": "Proposed",
+      "source": "Fictional example",
+      "note": "Structural rendering pending."
+    }
+  ]
+}

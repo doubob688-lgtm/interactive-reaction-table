@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="80" viewBox="0 0 400 80" role="img" aria-label="Ethanol converts to acetaldehyde">
+  <rect width="400" height="80" fill="white"/>
+  <path d="M22 52 L58 32 L92 50 M275 52 L312 32 M308 34 V13 M316 31 V13 M312 32 L343 49" fill="none" stroke="black" stroke-width="2"/>
+  <path d="M148 43 H239" stroke="black" stroke-width="2"/>
+  <path d="M239 38 L252 43 L239 48 Z" fill="black"/>
+  <g font-family="Arial,sans-serif" font-size="16" fill="black">
+    <text x="96" y="57">OH</text>
+    <text x="306" y="14">O</text>
+    <text x="347" y="57">H</text>
+  </g>
+</svg>

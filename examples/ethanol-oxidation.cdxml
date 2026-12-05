@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE CDXML SYSTEM "http://www.cambridgesoft.com/xml/cdxml.dtd">
+<CDXML BoundingBox="12 12 179 50" BondLength="14.4" LabelFont="3" LabelSize="10" LineWidth="0.6">
+  <fonttable><font id="3" charset="Unicode" name="Arial"/></fonttable>
+  <page id="1">
+    <fragment id="10">
+      <n id="11" p="20 45"/>
+      <n id="12" p="32.47 37.8"/>
+      <n id="13" p="44.94 45" Element="8" NumHydrogens="1">
+        <t p="44.94 48" LabelAlignment="Left"><s font="3" size="10">OH</s></t>
+      </n>
+      <b id="14" B="11" E="12"/>
+      <b id="15" B="12" E="13"/>
+    </fragment>
+    <arrow id="20" Tail3D="68 39 0" Head3D="117 39 0" ArrowheadHead="Full" ArrowheadType="Solid" HeadSize="1000" ArrowheadWidth="250" FillType="None"/>
+    <fragment id="30">
+      <n id="31" p="137.53 45"/>
+      <n id="32" p="150 37.8"/>
+      <n id="33" p="150 23.4" Element="8" NumHydrogens="0">
+        <t p="150 26.4" LabelAlignment="Left"><s font="3" size="10">O</s></t>
+      </n>
+      <b id="34" B="31" E="32"/>
+      <b id="35" B="32" E="33" Order="2" DoublePosition="Center"/>
+    </fragment>
+    <scheme id="40">
+      <step id="41" ReactionStepReactants="10" ReactionStepProducts="30" ReactionStepArrows="20"/>
+    </scheme>
+  </page>
+</CDXML>

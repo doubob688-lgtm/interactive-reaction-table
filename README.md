@@ -1,21 +1,21 @@
-# 交互型反应表格 · Interactive Reaction Table
+# Interactive Reaction Table
 
-一个用于整理化学反应记录的 Codex 技能。每个反应占一行，首列显示 ChemDraw 导出的反应式，其余列可填写**分离产率、Rf、TLC 洗脱剂和比例**。支持本地 HTML，也可以生成适用于聊天内展示的表格。
+A Codex skill for organising chemistry reaction records. Each reaction gets one row, with a ChemDraw scheme in the first column and editable fields for **isolated yield, Rf, and TLC eluent and ratio**. Generate a standalone HTML file or an interactive table for chat.
 
-## 支持的来源
+## Supported sources
 
-| 来源 | 用途 |
+| Source | How it is used |
 | --- | --- |
-| ChemDraw（CDX、CDXML） | 从可编辑结构开始，导出反应式并保留 CDXML。 |
-| 图片、PDF 和实验文档 | 根据结构式重绘，并标出无法可靠确认的细节。 |
-| LabArchives 或其他电子实验记录 | 读取指定范围的反应式和实验结果，记录来源。 |
-| 用户提供的 SMILES、MOL 或 SDF | 将已知反应物和产物导入 ChemDraw，编排成反应式。 |
+| ChemDraw (CDX or CDXML) | Export schemes from editable structures and retain the CDXML files. |
+| Images, PDFs, and lab documents | Redraw structural schemes and flag details that cannot be confirmed. |
+| LabArchives and other electronic lab notebooks | Read schemes and results from the records you select and retain their sources. |
+| SMILES, MOL, or SDF files you provide | Import known reactants and products into ChemDraw and arrange them as schemes. |
 
-拟议反应和缺失反应式会显式标记。重排或更新表格时，稳定的反应 ID 用来保留已填写的值，包括主动清空的字段。
+Proposed reactions and missing schemes are flagged. Stable reaction IDs preserve entries when you update or reorder the table, including fields you deliberately clear.
 
-## 在 Codex 中安装
+## Install in Codex
 
-将本仓库克隆到用户的 Codex 技能目录，目录名使用 `interactive-reaction-table`。
+Clone this repository into your Codex skills directory as `interactive-reaction-table`.
 
 ```powershell
 $skillRoot = if ($env:CODEX_HOME) { Join-Path $env:CODEX_HOME 'skills' } else { Join-Path $HOME '.codex/skills' }
@@ -29,22 +29,22 @@ mkdir -p "$skill_root"
 git clone https://github.com/doubob688-lgtm/interactive-reaction-table.git "$skill_root/interactive-reaction-table"
 ```
 
-在新的 Codex 对话中调用：
+In a new Codex chat, try the following prompt.
 
-> 用 $interactive-reaction-table 整理我提供的反应图。每个反应一行，首列用 ChemDraw 反应式，保存为可填写的 HTML，并附可编辑 CDXML。
+> Use $interactive-reaction-table to organise the reaction images I provided. Put one reaction per row, with the ChemDraw scheme in the first column. Save a fillable HTML table and include editable CDXML files.
 
-## 本地生成表格
+## Build a local table
 
-生成 HTML 需要 **Python 3.9+**。打开或导出原生 ChemDraw 图需要本机的 **ChemDraw**。如果你已有 ChemDraw 导出的 PNG 或 SVG，构建表格时可以直接嵌入。
+The table builder requires **Python 3.9+**. Opening native files or exporting new ChemDraw artwork requires a local **ChemDraw** installation. The builder can embed existing ChemDraw PNG or SVG exports directly.
 
 ```sh
 python scripts/build_table.py examples/sample.json reaction-table.html
 ```
 
-- 用浏览器打开生成的 HTML，直接编辑三个结果字段。是否能在重开文件后恢复内容取决于浏览器是否为该页面提供本地存储。
-- 添加 `--inline` 生成 HTML 片段，适用于支持互动 HTML 和状态 API 的聊天界面。
-- 更新已有表格时，保留原来的表格 ID 和反应 ID，用 `--replace` 写回同一个 HTML 路径。这样可以继续读取该页面原先的浏览器存储。
-- 在清单中填入 CDXML 路径并添加 `--cdxml-zip reaction-schemes.zip`，导出可编辑的结构文件。
-- 示例使用虚构记录和一张演示用 SVG，可以直接测试填写、恢复和打包 CDXML。第二行演示缺图标记。
+- Open the HTML file in your browser to edit the three results fields. Entries are restored when you reopen the file if your browser supports local storage for that page.
+- Add `--inline` to generate an HTML fragment for chat interfaces that support interactive HTML and a state API.
+- When updating a table, keep its table ID and reaction IDs and use `--replace` to write to the same HTML path. This lets the page continue to read its saved entries.
+- Include CDXML paths in the manifest and add `--cdxml-zip reaction-schemes.zip` to bundle the editable structure files.
+- The sample uses fictional records and an illustrative SVG. Use it to try editing and restoring entries or bundling CDXML. Its second row shows how a missing scheme is flagged.
 
-详见 [清单格式](references/manifest.md) 和 [反应式绘制流程](references/chemistry-workflow.md)。
+See the [manifest format](references/manifest.md) and [scheme drawing workflow](references/chemistry-workflow.md).
